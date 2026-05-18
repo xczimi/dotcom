@@ -7,10 +7,13 @@ resource "aws_sesv2_email_identity" "main" {
   }
 }
 
-# Custom MAIL FROM subdomain (mail.xczimi.com)
+# Custom MAIL FROM subdomain (bounce.xczimi.com)
+# Not "mail.xczimi.com" - that name holds a legacy Google Workspace
+# vanity-URL CNAME (ghs.google.com), and a CNAME cannot coexist with the
+# MX/TXT records SES requires here.
 resource "aws_sesv2_email_identity_mail_from_attributes" "main" {
   email_identity         = aws_sesv2_email_identity.main.email_identity
-  mail_from_domain       = "mail.${local.domain_name}"
+  mail_from_domain       = "bounce.${local.domain_name}"
   behavior_on_mx_failure = "USE_DEFAULT_VALUE"
 }
 

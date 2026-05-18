@@ -45,7 +45,7 @@ terraform apply
 ## Email (SES)
 
 `ses.tf` provisions a verified SES domain identity for `xczimi.com` (Easy DKIM,
-custom MAIL FROM `mail.xczimi.com`, DMARC at `p=none`) plus a shared IAM managed
+custom MAIL FROM `bounce.xczimi.com`, DMARC at `p=none`) plus a shared IAM managed
 policy (`xczimi.com-ses-send`). Any app role in the account can attach that policy
 (`aws_iam_role_policy_attachment` with `policy_arn = ses_send_policy_arn`) to send
 mail from any `*@xczimi.com` address. SES lives in `ca-central-1`.
