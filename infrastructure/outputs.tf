@@ -28,3 +28,13 @@ output "secondary_zone_name_servers" {
   value       = aws_route53_zone.secondary.name_servers
 }
 
+output "ses_domain_identity_arn" {
+  description = "ARN of the SES domain identity"
+  value       = aws_sesv2_email_identity.main.arn
+}
+
+output "ses_send_policy_arn" {
+  description = "ARN of the IAM managed policy granting SES send permissions"
+  value       = aws_iam_policy.ses_send.arn
+}
+
